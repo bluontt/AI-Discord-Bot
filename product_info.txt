@@ -1,0 +1,27 @@
+# Product Information for AI Customer Support Bot
+
+This file is used by the AI customer support bot to gather information about your products, services, FAQs, and troubleshooting steps.
+
+**Instructions:**
+
+1.  **Add your product details here.** Provide clear, concise, and accurate information that the AI can use to answer customer questions.
+2.  **Use clear headings and formatting** to make the information easily digestible for the AI. For example:
+    ```
+    ## About Our Service X
+    Service X is a revolutionary tool that helps users with [brief description]. Key features include:
+    - Feature A
+    - Feature B
+
+    ### Common Questions for Service X
+    Q: How do I install Service X?
+    A: To install, follow these steps...
+
+    Q: What are the system requirements for Service X?
+    A: Service X requires...
+
+    ## Troubleshooting Tips
+    - **General Issue:** If a tool is not working, please try restarting the application first.
+    - **Login Problems:** Ensure your username and password are correct.
+    ```
+3.  **The more comprehensive and well-structured** this information is, the better the AI will be able to assist your users.
+4.  **Avoid including sensitive or personal data** in this file.
