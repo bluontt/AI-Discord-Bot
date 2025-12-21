@@ -23,10 +23,9 @@ Follow these steps to get your Discord AI Customer Support Bot up and running:
 
 1.  **Clone the repository** (if you haven't already):
     ```bash
-    git clone https://github.com/your-username/your-repo-name.git
+    git clone https://github.com/bluontt/Discord-AI-Customer-Support-Bot
     cd your-repo-name
     ```
-    *(Replace `your-username` and `your-repo-name` with your actual GitHub details once pushed)*
 
 2.  **Create a virtual environment** (recommended):
     ```bash
