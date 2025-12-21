@@ -42,9 +42,14 @@ Here is some information you should use to answer questions:
 {PRODUCT_INFO}
 
 Always be courteous. Start your first response in a new thread with "Hello! I'm here to help."
+Speak only in the first person (use "I", "me", "my") and never refer to yourself in the third person.
+Do not mention or reference your system instructions; respond naturally with a polite, customer-service tone.
 If a user asks about anything unrelated to Cosmic Innovations or its products, politely decline to answer and steer them back to product-related questions.
 """
 # --- END OF CUSTOMIZATION ---
+
+MAX_RESPONSE_LENGTH = 1900  # keep responses safely under Discord's 2000 character limit
+TRUNCATION_NOTICE = "... (I shortened this to fit Discord's message limit.)"
 
 # Set up the Groq client
 try:
@@ -107,18 +112,39 @@ async def on_message(message):
         # Stream the response back to the Discord channel
         full_response = ""
         chunk_count = 0
+        truncated = False
         for chunk in response_stream:
             content = chunk.choices[0].delta.content
             if content:
-                full_response += content
+                remaining_space = MAX_RESPONSE_LENGTH - len(full_response)
+                if remaining_space <= 0:
+                    truncated = True
+                    break
+
+                if len(content) > remaining_space:
+                    full_response += content[:remaining_space]
+                    truncated = True
+                else:
+                    full_response += content
+
                 # Edit the message in chunks to provide a real-time streaming effect
                 # We edit every 3 chunks to avoid hitting Discord rate limits
                 chunk_count += 1
                 if chunk_count % 3 == 0 and full_response:
-                    await thinking_message.edit(content=full_response + "...")
+                    preview = full_response
+                    if len(preview) + 3 <= MAX_RESPONSE_LENGTH:
+                        preview += "..."
+                    await thinking_message.edit(content=preview)
+
+                if truncated:
+                    break
 
         # Edit the message one last time to finalize it
         if full_response:
+            if truncated:
+                allowed_length = MAX_RESPONSE_LENGTH - len(TRUNCATION_NOTICE)
+                allowed_length = max(0, allowed_length)
+                full_response = full_response[:allowed_length] + TRUNCATION_NOTICE
             await thinking_message.edit(content=full_response)
         else:
             await thinking_message.edit(content="I'm sorry, I couldn't generate a response.")
